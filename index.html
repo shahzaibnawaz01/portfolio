@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shahzaib Nawaz — Direct Response Video Editor | Convertixs</title>
+<meta name="description" content="Direct response video editor for DTC brands. Hooks that hold, edits that convert. Meta, TikTok, YouTube.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0E14;
+    --bg-alt:#10141d;
+    --bg-raised:#151a24;
+    --text:#F0EFEA;
+    --text-dim:#9AA3B2;
+    --text-faint:#5A6270;
+    --accent:#FF5A36;
+    --accent-2:#4DD9C5;
+    --line:rgba(240,239,234,0.09);
+    --line-strong:rgba(240,239,234,0.16);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+  h1,h2,h3,.display{font-family:'Space Grotesk',sans-serif;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+  ::selection{background:var(--accent);color:#0B0E14;}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+  @media(max-width:640px){.wrap{padding:0 20px;}}
+
+  /* NAV */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(11,14,20,0.72);backdrop-filter:blur(10px);
+    border-bottom:1px solid transparent;
+    transition:border-color .3s ease;
+  }
+  nav.scrolled{border-bottom-color:var(--line);}
+  .nav-inner{
+    max-width:1180px;margin:0 auto;padding:18px 32px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;letter-spacing:0.01em;}
+  .logo span{color:var(--accent);}
+  .nav-links{display:flex;gap:36px;align-items:center;}
+  .nav-links a{font-size:14px;color:var(--text-dim);transition:color .2s;}
+  .nav-links a:hover{color:var(--text);}
+  .nav-cta{
+    font-size:13px;font-family:'IBM Plex Mono',monospace;
+    padding:9px 18px;border:1px solid var(--line-strong);border-radius:100px;
+    color:var(--text);transition:all .25s;
+  }
+  .nav-cta:hover{border-color:var(--accent);background:var(--accent);color:#0B0E14;}
+  .nav-toggle{display:none;background:none;border:none;color:var(--text);font-size:22px;cursor:pointer;}
+  @media(max-width:800px){
+    .nav-links{display:none;}
+    .nav-toggle{display:block;}
+  }
+
+  /* HERO */
+  .hero{
+    position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+    padding-top:120px;padding-bottom:60px;overflow:hidden;
+  }
+  .curve-bg{position:absolute;inset:0;width:100%;height:100%;opacity:0.5;pointer-events:none;}
+  .curve-bg path{
+    fill:none;stroke:var(--accent);stroke-width:1.5;
+    stroke-dasharray:2000;stroke-dashoffset:2000;
+    animation:draw 2.8s cubic-bezier(.65,0,.35,1) forwards .3s;
+  }
+  .curve-bg path.p2{stroke:var(--accent-2);opacity:0.5;animation-delay:.6s;}
+  @keyframes draw{to{stroke-dashoffset:0;}}
+
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--accent-2);
+    display:flex;align-items:center;gap:10px;margin-bottom:22px;
+    opacity:0;animation:fadeUp .7s ease forwards .2s;
+  }
+  .eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 1.6s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+
+  .hero h1{
+    font-size:clamp(38px,6.4vw,86px);line-height:1.02;font-weight:700;letter-spacing:-0.02em;
+    max-width:920px;
+    opacity:0;animation:fadeUp .8s ease forwards .35s;
+  }
+  .hero h1 em{font-style:normal;color:var(--accent);}
+  .hero-sub{
+    margin-top:26px;font-size:clamp(16px,2vw,19px);color:var(--text-dim);max-width:560px;line-height:1.6;
+    opacity:0;animation:fadeUp .8s ease forwards .5s;
+  }
+  @keyframes fadeUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+
+  .hero-actions{
+    margin-top:38px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;
+    opacity:0;animation:fadeUp .8s ease forwards .65s;
+  }
+  .btn-primary{
+    background:var(--accent);color:#0B0E14;font-weight:600;font-size:15px;
+    padding:15px 28px;border-radius:100px;display:inline-flex;align-items:center;gap:8px;
+    transition:transform .25s, box-shadow .25s;
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 30px -8px rgba(255,90,54,0.5);}
+  .btn-ghost{
+    font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--text-dim);
+    display:inline-flex;align-items:center;gap:8px;border-bottom:1px solid var(--line-strong);padding-bottom:3px;
+    transition:color .2s, border-color .2s;
+  }
+  .btn-ghost:hover{color:var(--text);border-color:var(--text);}
+
+  .stats-row{
+    margin-top:80px;display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+    border-top:1px solid var(--line);
+    opacity:0;animation:fadeUp .8s ease forwards .8s;
+  }
+  .stat{padding:22px 20px 0 0;border-right:1px solid var(--line);}
+  .stat:last-child{border-right:none;}
+  .stat .num{font-family:'Space Grotesk',sans-serif;font-size:clamp(24px,3vw,34px);font-weight:700;}
+  .stat .num span{color:var(--accent-2);}
+  .stat .label{font-size:12.5px;color:var(--text-faint);margin-top:6px;font-family:'IBM Plex Mono',monospace;}
+  @media(max-width:700px){
+    .stats-row{grid-template-columns:repeat(2,1fr);}
+    .stat{padding-top:18px;}
+    .stat:nth-child(2){border-right:none;}
+  }
+
+  /* MARQUEE */
+  .marquee-band{
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    padding:18px 0;overflow:hidden;white-space:nowrap;background:var(--bg-alt);
+  }
+  .marquee-track{display:inline-flex;animation:scroll 32s linear infinite;}
+  .marquee-track span{
+    font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--text-faint);
+    padding:0 28px;display:inline-flex;align-items:center;gap:28px;
+  }
+  .marquee-track span::after{content:'/';color:var(--accent);}
+  @keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  /* SECTION GENERIC */
+  section{padding:110px 0;}
+  @media(max-width:700px){section{padding:70px 0;}}
+  .section-head{max-width:640px;margin-bottom:56px;}
+  .section-tag{
+    font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--accent);
+    display:block;margin-bottom:14px;
+  }
+  .section-head h2{font-size:clamp(28px,4vw,44px);font-weight:700;letter-spacing:-0.01em;line-height:1.15;}
+  .section-head p{margin-top:16px;color:var(--text-dim);font-size:16px;line-height:1.6;}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* PORTFOLIO */
+  .tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:44px;}
+  .tab-btn{
+    font-family:'IBM Plex Mono',monospace;font-size:13px;padding:10px 18px;border-radius:100px;
+    border:1px solid var(--line-strong);color:var(--text-dim);cursor:pointer;background:transparent;
+    transition:all .2s;
+  }
+  .tab-btn:hover{color:var(--text);border-color:var(--text-dim);}
+  .tab-btn.active{background:var(--text);color:var(--bg);border-color:var(--text);}
+
+  .grid-portfolio{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px;
+  }
+  .video-card{
+    background:var(--bg-raised);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    transition:border-color .25s, transform .25s;
+  }
+  .video-card:hover{border-color:var(--line-strong);transform:translateY(-4px);}
+  .video-card .frame{position:relative;width:100%;aspect-ratio:9/16;background:#0a0d13;}
+  .video-card iframe{width:100%;height:100%;border:0;display:block;}
+  .video-card .meta{padding:12px 14px;display:flex;justify-content:space-between;align-items:center;}
+  .video-card .meta .cat{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text-faint);}
+  .video-card .meta .idx{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--accent-2);}
+
+  /* PROCESS */
+  .process-list{display:flex;flex-direction:column;}
+  .process-item{
+    display:grid;grid-template-columns:70px 1fr 1fr;gap:24px;padding:32px 0;border-top:1px solid var(--line);align-items:start;
+  }
+  .process-item:last-child{border-bottom:1px solid var(--line);}
+  .process-item .pnum{font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--accent);padding-top:4px;}
+  .process-item h3{font-size:22px;font-weight:600;}
+  .process-item p{color:var(--text-dim);font-size:15px;line-height:1.6;padding-top:2px;}
+  @media(max-width:700px){
+    .process-item{grid-template-columns:40px 1fr;}
+    .process-item p{grid-column:2;}
+  }
+
+  /* TESTIMONIALS */
+  .test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  @media(max-width:900px){.test-grid{grid-template-columns:1fr 1fr;}}
+  @media(max-width:640px){.test-grid{grid-template-columns:1fr;}}
+  .test-card{
+    background:var(--bg-raised);border:1px solid var(--line);border-radius:14px;padding:26px;
+    display:flex;flex-direction:column;justify-content:space-between;min-height:230px;
+  }
+  .test-card .quote{font-size:15px;line-height:1.65;color:var(--text);}
+  .test-card .quote::before{content:'"';color:var(--accent);font-size:22px;}
+  .test-who{margin-top:20px;display:flex;justify-content:space-between;align-items:flex-end;}
+  .test-who .name{font-weight:600;font-size:14px;}
+  .test-who .role{font-size:12.5px;color:var(--text-faint);margin-top:2px;}
+  .test-who .date{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text-faint);}
+  .placeholder-note{
+    margin-top:28px;font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--text-faint);
+    border-left:2px solid var(--accent);padding-left:12px;
+  }
+
+  /* FAQ */
+  .faq-item{border-top:1px solid var(--line);}
+  .faq-item:last-child{border-bottom:1px solid var(--line);}
+  .faq-q{
+    width:100%;text-align:left;background:none;border:none;color:var(--text);cursor:pointer;
+    padding:24px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:17px;font-weight:500;font-family:'Space Grotesk',sans-serif;
+  }
+  .faq-q .plus{font-family:'IBM Plex Mono',monospace;color:var(--accent);font-size:20px;transition:transform .3s;flex-shrink:0;}
+  .faq-item.open .plus{transform:rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+  .faq-a p{padding:0 0 24px;color:var(--text-dim);font-size:15px;line-height:1.65;max-width:640px;}
+
+  /* CONTACT */
+  .contact-box{
+    background:linear-gradient(135deg, var(--bg-raised), var(--bg-alt));
+    border:1px solid var(--line);border-radius:24px;padding:clamp(36px,6vw,72px);text-align:center;
+    position:relative;overflow:hidden;
+  }
+  .contact-box h2{font-size:clamp(28px,4.5vw,48px);font-weight:700;letter-spacing:-0.01em;max-width:680px;margin:0 auto;}
+  .contact-box h2 em{font-style:normal;color:var(--accent);}
+  .contact-box p{color:var(--text-dim);margin-top:18px;font-size:16px;}
+  .contact-actions{margin-top:34px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+  .btn-outline{
+    font-family:'IBM Plex Mono',monospace;font-size:14px;padding:14px 24px;border-radius:100px;
+    border:1px solid var(--line-strong);color:var(--text);transition:all .25s;
+  }
+  .btn-outline:hover{border-color:var(--accent-2);color:var(--accent-2);}
+
+  footer{border-top:1px solid var(--line);padding:36px 0;}
+  .footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+  .footer-inner .mono{font-size:12.5px;color:var(--text-faint);}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#top" class="logo">Convertixs<span>.</span></a>
+    <div class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#process">Process</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact" class="nav-cta">Let's talk</a>
+    </div>
+  </div>
+</nav>
+
+<div id="top"></div>
+
+<!-- HERO -->
+<header class="hero wrap">
+  <svg class="curve-bg" viewBox="0 0 1180 600" preserveAspectRatio="none">
+    <path class="p1" d="M0,420 C150,380 200,180 350,160 C500,140 550,340 700,300 C850,260 900,80 1180,120"/>
+    <path class="p2" d="M0,500 C180,470 240,300 400,320 C560,340 600,480 780,460 C920,445 980,220 1180,260"/>
+  </svg>
+
+  <span class="eyebrow">CONVERTIXS / DIRECT RESPONSE EDIT</span>
+  <h1>I cut the footage.<br>You watch the <em>hook rate</em> climb.</h1>
+  <p class="hero-sub">Direct response video editing for DTC brands — AI-generated ads, UGC-style creatives, and VSLs built to stop the scroll on Meta, TikTok and YouTube.</p>
+
+  <div class="hero-actions">
+    <a href="#contact" class="btn-primary">Start a project →</a>
+    <a href="#work" class="btn-ghost">See the work ↓</a>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat"><div class="num">Top <span>Rated</span></div><div class="label">UPWORK STATUS</div></div>
+    <div class="stat"><div class="num">3<span>+</span></div><div class="label">PLATFORMS — META / TIKTOK / YT</div></div>
+    <div class="stat"><div class="num">100<span>%</span></div><div class="label">DTC & E-COMMERCE FOCUS</div></div>
+    <div class="stat"><div class="num">48<span>hr</span></div><div class="label">TYPICAL FIRST-CUT TURNAROUND</div></div>
+  </div>
+</header>
+
+<div class="marquee-band">
+  <div class="marquee-track">
+    <span>HOOK</span><span>RETENTION</span><span>CTR</span><span>UGC</span><span>AI VIDEO</span><span>ROAS</span><span>CPA</span><span>VSL</span>
+    <span>HOOK</span><span>RETENTION</span><span>CTR</span><span>UGC</span><span>AI VIDEO</span><span>ROAS</span><span>CPA</span><span>VSL</span>
+  </div>
+</div>
+
+<!-- PORTFOLIO -->
+<section id="work" class="wrap">
+  <div class="section-head reveal">
+    <span class="section-tag">// SELECTED WORK</span>
+    <h2>Edits sorted by category, not by mood board.</h2>
+    <p>A mix of AI-generated ad concepts, UGC-style talking heads, and product-led creative — pick a lane below.</p>
+  </div>
+
+  <div class="tabs reveal" id="tabs"></div>
+  <div class="grid-portfolio" id="portfolioGrid"></div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="wrap">
+  <div class="section-head reveal">
+    <span class="section-tag">// HOW IT WORKS</span>
+    <h2>Three steps, no surprises.</h2>
+    <p>A workflow built around fast, honest communication — you always know what stage your ad is at.</p>
+  </div>
+
+  <div class="process-list">
+    <div class="process-item reveal">
+      <div class="pnum">01</div>
+      <h3>Brief &amp; brand context</h3>
+      <p>Send over raw footage, product info, and any winning ads you've seen — I learn your brand's voice and offer before touching the timeline.</p>
+    </div>
+    <div class="process-item reveal">
+      <div class="pnum">02</div>
+      <h3>Hook-first edit</h3>
+      <p>First cut prioritizes the first 3 seconds. You'll get a draft with 2-3 hook variants to test, not one "finished" video to approve.</p>
+    </div>
+    <div class="process-item reveal">
+      <div class="pnum">03</div>
+      <h3>Revise &amp; deliver</h3>
+      <p>Fast revision rounds based on your notes or early performance data, then final delivery in every aspect ratio your placements need.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="wrap">
+  <div class="section-head reveal">
+    <span class="section-tag">// CLIENT NOTES</span>
+    <h2>What brands say after the first batch.</h2>
+  </div>
+
+  <div class="test-grid" id="testGrid"></div>
+  <p class="placeholder-note reveal">Placeholder quotes — swap in your real client testimonials whenever you're ready.</p>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="wrap">
+  <div class="section-head reveal">
+    <span class="section-tag">// QUESTIONS</span>
+    <h2>Before you reach out.</h2>
+  </div>
+  <div id="faqList"></div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="wrap">
+  <div class="contact-box reveal">
+    <h2>Got footage sitting on a hard drive? Let's <em>turn it into ads.</em></h2>
+    <p>Tell me about your brand and what you're running on Meta, TikTok, or YouTube — I'll reply within a day.</p>
+    <div class="contact-actions">
+      <a href="mailto:hello@convertixs.com?subject=New%20project%20inquiry" class="btn-primary">Email me →</a>
+      <a href="#" class="btn-outline" id="upworkLink">View Upwork profile</a>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <div class="footer-inner">
+    <span class="mono">CONVERTIXS © 2026</span>
+    <span class="mono">Based in Pakistan — working with DTC brands worldwide</span>
+  </div>
+</footer>
+
+<script>
+// ---- Portfolio data ----
+const categories = [
+  {
+    key: 'ai',
+    label: 'AI Video',
+    items: [
+      '1Q-Xqx4Ww56rt0XXWtWGVPY3hmnAef7w3',
+      '10egpIGseE6d7pDHemt4PtpYZ2ai1K_aR',
+      '1zkcwlI-L6cHJXOGhHg1sFOluadRBZ6x8',
+      '1mqBmGEoPlo_ZXypUMljTsVIWlTvqhu91'
+    ]
+  },
+  {
+    key: 'ugc',
+    label: 'UGC Talking Head',
+    items: [
+      '1sRjO0OQ2bHo6h5VGNfirHul60cx7sHAY',
+      '17agEpEzlRtpmPu4SY8IPjCGVAtscY-3E',
+      '1MbFBb-Rhk2MVPaoi_RkQpbhSUpTK3Oua',
+      '13oI6F41JseIAq7eAfp-iFf0aiQ3YfCRe',
+      '1gxUbU1tuC4GFpg0Kg91YvmscMl1q2gwZ'
+    ]
+  },
+  {
+    key: 'flowsox',
+    label: 'Flowsox',
+    items: ['1cgH3Vp6qT4MM2FrrZh3njqypFISxJcY9']
+  },
+  {
+    key: 'clothing',
+    label: 'Clothing',
+    items: [
+      '13Rgg8es7eRfZ4ll8ndypnk6Jg2ZssJgS',
+      '1EziqhCYrCxq41_ERf3UsVSEW5ZFkNa0D',
+      '1VlowJCQEVIrUAs2BPHrbZC_KC6j4tdis',
+      '12wBqVc7uGMkbOkx6DT3U0bMzv2qfwtHb',
+      '192tAOk6kHLqSKfgYApLDhUUGsr8dDo5k'
+    ]
+  },
+  {
+    key: 'jewelry',
+    label: 'Jewelry',
+    items: [
+      '1q0WES1QOlwFpU3EnSSAOB1vBwS5SNJYO',
+      '1IjvcCrVU1rVbmaWPysWxSPBsG23xkia7',
+      '1WAMUqyfF95OoW3-UKf4-4AAzWb3Ivlbq',
+      '1E3Ki9zbmbznMqhxRf3dJGjxBKWs75ClH'
+    ]
+  }
+];
+
+const tabsEl = document.getElementById('tabs');
+const gridEl = document.getElementById('portfolioGrid');
+
+function renderTabs(){
+  const allBtn = document.createElement('button');
+  allBtn.className = 'tab-btn active';
+  allBtn.textContent = 'All';
+  allBtn.dataset.key = 'all';
+  tabsEl.appendChild(allBtn);
+  categories.forEach(cat => {
+    const b = document.createElement('button');
+    b.className = 'tab-btn';
+    b.textContent = cat.label + ' (' + cat.items.length + ')';
+    b.dataset.key = cat.key;
+    tabsEl.appendChild(b);
+  });
+  tabsEl.addEventListener('click', e => {
+    const btn = e.target.closest('.tab-btn');
+    if(!btn) return;
+    tabsEl.querySelectorAll('.tab-btn').forEach(x => x.classList.remove('active'));
+    btn.classList.add('active');
+    renderGrid(btn.dataset.key);
+  });
+}
+
+function renderGrid(filterKey){
+  gridEl.innerHTML = '';
+  categories.forEach(cat => {
+    if(filterKey !== 'all' && filterKey !== cat.key) return;
+    cat.items.forEach((id, i) => {
+      const card = document.createElement('div');
+      card.className = 'video-card';
+      card.innerHTML = `
+        <div class="frame">
+          <iframe src="https://drive.google.com/file/d/${id}/preview" loading="lazy" allow="autoplay" allowfullscreen></iframe>
+        </div>
+        <div class="meta">
+          <span class="cat">${cat.label}</span>
+          <span class="idx">${String(i+1).padStart(2,'0')}</span>
+        </div>`;
+      gridEl.appendChild(card);
+    });
+  });
+}
+
+renderTabs();
+renderGrid('all');
+
+// ---- Testimonials (placeholders) ----
+const testimonials = [
+  { quote:"Turnaround was fast and the hooks actually held attention past 3 seconds — our CTR moved in the right direction almost immediately.", name:"Placeholder Client", role:"Founder, DTC Apparel Brand", date:"Jan 2026" },
+  { quote:"Handed over raw UGC footage and got back something that felt native to the platform, not like an ad. Easy to work with.", name:"Placeholder Client", role:"Marketing Lead, Beauty Brand", date:"Mar 2026" },
+  { quote:"Good communicator, understood the brief the first time, and didn't need three rounds of revisions to get the pacing right.", name:"Placeholder Client", role:"Co-Founder, Home Goods Brand", date:"May 2026" }
+];
+const testGrid = document.getElementById('testGrid');
+testimonials.forEach(t => {
+  const el = document.createElement('div');
+  el.className = 'test-card reveal';
+  el.innerHTML = `
+    <p class="quote">${t.quote}</p>
+    <div class="test-who">
+      <div>
+        <div class="name">${t.name}</div>
+        <div class="role">${t.role}</div>
+      </div>
+      <div class="date">${t.date}</div>
+    </div>`;
+  testGrid.appendChild(el);
+});
+
+// ---- FAQ ----
+const faqs = [
+  { q:"Do you only edit, or can you also generate AI footage?", a:"Both — I use AI generation tools (Higgsfield, Kling, and others) for concepts that don't need live-action footage, alongside traditional editing for UGC and raw client footage." },
+  { q:"What's your typical turnaround?", a:"A first cut usually lands within 48-72 hours of receiving the brief and assets, depending on scope. Retainer clients get priority scheduling." },
+  { q:"Do you work on retainer or one-off projects?", a:"Both. Most ongoing DTC clients move to a monthly retainer after the first project; one-off ads and VSLs are available for a flat per-video rate." },
+  { q:"What platforms do you edit for?", a:"Meta (Feed, Reels, Stories), TikTok, and YouTube — including all standard aspect ratios (9:16, 1:1, 16:9) for each." },
+  { q:"How do we start?", a:"Send a message with your brand, what you're currently running (if anything), and what raw assets you have. I'll reply with next steps within a day." }
+];
+const faqList = document.getElementById('faqList');
+faqs.forEach(f => {
+  const item = document.createElement('div');
+  item.className = 'faq-item reveal';
+  item.innerHTML = `
+    <button class="faq-q"><span>${f.q}</span><span class="plus mono">+</span></button>
+    <div class="faq-a"><p>${f.a}</p></div>`;
+  faqList.appendChild(item);
+});
+faqList.addEventListener('click', e => {
+  const btn = e.target.closest('.faq-q');
+  if(!btn) return;
+  const item = btn.parentElement;
+  const answer = item.querySelector('.faq-a');
+  const isOpen = item.classList.contains('open');
+  faqList.querySelectorAll('.faq-item').forEach(i => {
+    i.classList.remove('open');
+    i.querySelector('.faq-a').style.maxHeight = null;
+  });
+  if(!isOpen){
+    item.classList.add('open');
+    answer.style.maxHeight = answer.scrollHeight + 'px';
+  }
+});
+
+// ---- Nav scroll state ----
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 20);
+});
+
+// ---- Scroll reveal ----
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
