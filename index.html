@@ -158,21 +158,14 @@
   }
 
   /* Floating parallax orbs — clipped to hero only, doesn't affect layout overflow */
-  .hero-orbs{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;border-radius:inherit;}
+  .hero-orbs{position:absolute;inset:0;pointer-events:none;z-index:0;}
   .orb{position:absolute;border-radius:50%;filter:blur(50px);pointer-events:none;z-index:0;}
   .orb-1{width:340px;height:340px;top:-60px;right:-40px;background:radial-gradient(circle, var(--accent-2) 0%, transparent 70%);opacity:0.28;animation:orbFloat 9s ease-in-out infinite;}
   .orb-2{width:260px;height:260px;bottom:60px;left:-60px;background:radial-gradient(circle, var(--accent) 0%, transparent 70%);opacity:0.22;animation:orbFloat 11s ease-in-out infinite reverse;}
   .orb-3{width:180px;height:180px;top:40%;left:38%;background:radial-gradient(circle, var(--accent-2) 0%, transparent 70%);opacity:0.16;animation:orbFloat 7s ease-in-out infinite;}
   @keyframes orbFloat{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(20px,-24px) scale(1.08);}}
 
-  .hero-grid{
-    position:relative;z-index:1;
-    display:grid;grid-template-columns:1.1fr 340px;gap:48px;align-items:center;
-  }
-  @media(max-width:900px){
-    .hero-grid{grid-template-columns:1fr;}
-    .hero-stage{order:-1;margin:0 auto 12px;}
-  }
+  .hero-copy{position:relative;z-index:1;max-width:680px;}
 
   .hero-avatar-chip{
     margin-top:30px;display:inline-flex;align-items:center;gap:12px;
@@ -181,39 +174,6 @@
   }
   .hero-avatar-chip img{width:38px;height:38px;border-radius:50%;object-fit:cover;display:block;}
   .hero-avatar-chip span{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--text-dim);}
-
-  /* 3D tilting vertical phone showcase */
-  .hero-stage{
-    display:flex;align-items:center;justify-content:center;
-    opacity:0;animation:fadeUp .9s ease forwards .5s;
-  }
-  .phone-tilt{
-    position:relative;width:240px;height:460px;transform-style:preserve-3d;
-    transform:rotateY(-14deg) rotateX(6deg);
-    transition:transform .2s ease-out;
-    animation:phoneFloat 6s ease-in-out infinite;
-  }
-  @keyframes phoneFloat{0%,100%{translate:0 0;}50%{translate:0 -12px;}}
-  @media(max-width:900px){.phone-tilt{width:190px;height:365px;}}
-  .phone-back{
-    position:absolute;inset:0;border-radius:34px;
-    transform:translateZ(-30px) translate(18px,22px) rotate(-6deg);
-  }
-  .phone-front{
-    position:absolute;inset:0;border-radius:34px;overflow:hidden;
-    transform:translateZ(10px);
-  }
-  .phone-front iframe{width:100%;height:100%;border:0;display:block;}
-  .phone-notch{
-    position:absolute;top:10px;left:50%;transform:translateX(-50%);
-    width:70px;height:8px;border-radius:100px;background:rgba(0,0,0,0.4);z-index:2;
-  }
-  .phone-chip{
-    position:absolute;bottom:-22px;left:-30px;transform:translateZ(50px);
-    padding:12px 16px;border-radius:16px;display:flex;align-items:center;gap:8px;
-    font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;white-space:nowrap;
-  }
-  .phone-chip .mono{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:400;color:var(--text-dim);}
 
   .eyebrow{
     font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--accent-2);
@@ -308,7 +268,7 @@
     border-top:1px solid var(--line);border-bottom:1px solid var(--line);
     padding:18px 0;overflow:hidden;white-space:nowrap;background:var(--bg-alt);
   }
-  .marquee-track{display:inline-flex;align-items:center;animation:scroll 32s linear infinite;}
+  .marquee-track{display:inline-flex;align-items:center;animation:scroll 128s linear infinite;}
   .marquee-band .marquee-track span{
     font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--text-faint);
     display:inline-flex;align-items:center;white-space:nowrap;
@@ -340,11 +300,14 @@
   .tab-btn:hover{color:var(--text);border-color:var(--text-dim);}
   .tab-btn.active{background:var(--text);color:var(--bg);border-color:var(--text);}
 
-  .grid-portfolio{
-    display:flex;flex-wrap:wrap;justify-content:center;gap:20px;
+  .masonry-grid{
+    column-count:3;column-gap:20px;
   }
+  @media(max-width:900px){.masonry-grid{column-count:2;}}
+  @media(max-width:560px){.masonry-grid{column-count:1;}}
+  .masonry-grid > *{break-inside:avoid;margin-bottom:20px;}
   .video-card{
-    border-radius:22px;overflow:hidden;width:230px;flex:0 0 auto;
+    border-radius:22px;overflow:hidden;width:100%;display:inline-block;
     transition:transform .15s ease-out;will-change:transform;
   }
   .video-card .frame{position:relative;width:100%;aspect-ratio:9/16;background:#0a0d13;}
@@ -369,16 +332,9 @@
     .process-item p{grid-column:2;}
   }
 
-  /* TESTIMONIALS — auto-scrolling marquee */
-  .full-bleed{padding:110px 0;overflow:hidden;}
-  @media(max-width:700px){.full-bleed{padding:70px 0;}}
-  .test-marquee-band{overflow:hidden;margin-top:50px;-webkit-mask-image:linear-gradient(90deg, transparent, black 6%, black 94%, transparent);mask-image:linear-gradient(90deg, transparent, black 6%, black 94%, transparent);}
-  .test-marquee-track{display:flex;gap:20px;width:max-content;animation:testScroll 46s linear infinite;}
-  .test-marquee-band:hover .test-marquee-track{animation-play-state:paused;}
-  @keyframes testScroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+  /* TESTIMONIAL CARDS — now flow inline within the masonry grid */
   .test-card{
-    border-radius:20px;padding:26px;width:320px;flex:0 0 auto;
-    display:flex;flex-direction:column;justify-content:space-between;min-height:210px;
+    border-radius:20px;padding:26px;width:100%;display:inline-block;
     transition:transform .15s ease-out;will-change:transform;
   }
   .test-card .quote{font-size:15px;line-height:1.65;color:var(--text);}
@@ -390,6 +346,7 @@
 
   /* Buzzword marquee under process */
   .buzz-marquee{overflow:hidden;margin-top:44px;padding:6px 0;}
+  .buzz-marquee .marquee-track{animation-duration:96s;}
   .buzz-word{
     font-family:'Space Grotesk',sans-serif;font-size:clamp(24px,4vw,40px);font-weight:700;
     color:var(--text-faint);padding:0 26px;display:inline-flex;align-items:center;
@@ -443,7 +400,7 @@
 
   footer{border-top:1px solid var(--line);padding-top:0;}
   .footer-marquee{overflow:hidden;padding:26px 0;border-bottom:1px solid var(--line);}
-  .footer-marquee .marquee-track{animation-duration:22s;}
+  .footer-marquee .marquee-track{animation-duration:44s;}
   .footer-marquee span{
     font-family:'Space Grotesk',sans-serif;font-weight:700;
     font-size:clamp(32px,7vw,88px);color:var(--text);opacity:0.08;padding:0 8px;white-space:nowrap;
@@ -514,7 +471,6 @@
     <div class="nav-links">
       <a href="#work">Work</a>
       <a href="#process">Process</a>
-      <a href="#testimonials">Testimonials</a>
       <a href="#faq">FAQ</a>
       <a href="https://calendly.com/kingbhatti7854/new-meeting" target="_blank" rel="noopener" class="nav-cta nav-cta-outline">Schedule a call</a>
       <a href="#contact" class="nav-cta">Let's talk</a>
@@ -532,33 +488,18 @@
     <div class="orb orb-3"></div>
   </div>
 
-  <div class="hero-grid">
-    <div class="hero-copy">
-      <h1>Every frame is<br>built for a <em>thumb</em>.</h1>
-      <p class="hero-sub">Direct response video editing for DTC brands — AI-generated ads, UGC-style creatives, and VSLs built to stop the scroll on Meta, TikTok and YouTube.</p>
+  <div class="hero-copy">
+    <h1>Every frame is<br>built for a <em>thumb</em>.</h1>
+    <p class="hero-sub">Direct response video editing for DTC brands — AI-generated ads, UGC-style creatives, and VSLs built to stop the scroll on Meta, TikTok and YouTube.</p>
 
-      <div class="hero-actions">
-        <a href="#contact" class="btn-primary">Start a project →</a>
-        <a href="#work" class="btn-ghost">See the work ↓</a>
-      </div>
-
-      <div class="hero-avatar-chip glass">
-        <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3GPmCWrfrF09rs7JHRwOxwsFAUV/hf_20260721_141250_d244ec3a-b80a-49fc-8f5f-ffe0577b952b.png" alt="Shahzaib Nawaz" />
-        <span>Hey, I'm Shahzaib 👋</span>
-      </div>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Start a project →</a>
+      <a href="#work" class="btn-ghost">See the work ↓</a>
     </div>
 
-    <div class="hero-stage">
-      <div class="phone-tilt" id="phoneTilt">
-        <div class="phone-back glass"></div>
-        <div class="phone-front glass">
-          <div class="phone-notch"></div>
-          <iframe src="https://drive.google.com/file/d/1Q-Xqx4Ww56rt0XXWtWGVPY3hmnAef7w3/preview?autoplay=1&mute=1" loading="lazy" allow="autoplay" allowfullscreen></iframe>
-        </div>
-        <div class="phone-chip glass">
-          <span class="count-num" data-target="48">0</span><span class="mono">hr avg. turnaround</span>
-        </div>
-      </div>
+    <div class="hero-avatar-chip glass">
+      <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3GPmCWrfrF09rs7JHRwOxwsFAUV/hf_20260721_141250_d244ec3a-b80a-49fc-8f5f-ffe0577b952b.png" alt="Shahzaib Nawaz" />
+      <span>Hey, I'm Shahzaib 👋</span>
     </div>
   </div>
 
@@ -574,10 +515,22 @@
   <div class="marquee-track">
     <span>HOOK</span><span>RETENTION</span><span>CTR</span><span>UGC</span><span>AI VIDEO</span><span>ROAS</span><span>CPA</span><span>VSL</span>
     <span>HOOK</span><span>RETENTION</span><span>CTR</span><span>UGC</span><span>AI VIDEO</span><span>ROAS</span><span>CPA</span><span>VSL</span>
+    <span>HOOK</span><span>RETENTION</span><span>CTR</span><span>UGC</span><span>AI VIDEO</span><span>ROAS</span><span>CPA</span><span>VSL</span>
+    <span>HOOK</span><span>RETENTION</span><span>CTR</span><span>UGC</span><span>AI VIDEO</span><span>ROAS</span><span>CPA</span><span>VSL</span>
+    <span>HOOK</span><span>RETENTION</span><span>CTR</span><span>UGC</span><span>AI VIDEO</span><span>ROAS</span><span>CPA</span><span>VSL</span>
+    <span>HOOK</span><span>RETENTION</span><span>CTR</span><span>UGC</span><span>AI VIDEO</span><span>ROAS</span><span>CPA</span><span>VSL</span>
+    <span>HOOK</span><span>RETENTION</span><span>CTR</span><span>UGC</span><span>AI VIDEO</span><span>ROAS</span><span>CPA</span><span>VSL</span>
+    <span>HOOK</span><span>RETENTION</span><span>CTR</span><span>UGC</span><span>AI VIDEO</span><span>ROAS</span><span>CPA</span><span>VSL</span>
   </div>
 </div>
 <div class="marquee-band">
   <div class="marquee-track reverse">
+    <span>AI VIDEO</span><span>UGC</span><span>FLOWSOX</span><span>CLOTHING</span><span>JEWELRY</span><span>PRODUCT</span><span>ECOMMERCE</span><span>DTC</span>
+    <span>AI VIDEO</span><span>UGC</span><span>FLOWSOX</span><span>CLOTHING</span><span>JEWELRY</span><span>PRODUCT</span><span>ECOMMERCE</span><span>DTC</span>
+    <span>AI VIDEO</span><span>UGC</span><span>FLOWSOX</span><span>CLOTHING</span><span>JEWELRY</span><span>PRODUCT</span><span>ECOMMERCE</span><span>DTC</span>
+    <span>AI VIDEO</span><span>UGC</span><span>FLOWSOX</span><span>CLOTHING</span><span>JEWELRY</span><span>PRODUCT</span><span>ECOMMERCE</span><span>DTC</span>
+    <span>AI VIDEO</span><span>UGC</span><span>FLOWSOX</span><span>CLOTHING</span><span>JEWELRY</span><span>PRODUCT</span><span>ECOMMERCE</span><span>DTC</span>
+    <span>AI VIDEO</span><span>UGC</span><span>FLOWSOX</span><span>CLOTHING</span><span>JEWELRY</span><span>PRODUCT</span><span>ECOMMERCE</span><span>DTC</span>
     <span>AI VIDEO</span><span>UGC</span><span>FLOWSOX</span><span>CLOTHING</span><span>JEWELRY</span><span>PRODUCT</span><span>ECOMMERCE</span><span>DTC</span>
     <span>AI VIDEO</span><span>UGC</span><span>FLOWSOX</span><span>CLOTHING</span><span>JEWELRY</span><span>PRODUCT</span><span>ECOMMERCE</span><span>DTC</span>
   </div>
@@ -605,17 +558,17 @@
   </div>
 </section>
 
-<!-- PORTFOLIO -->
+<!-- PORTFOLIO + TESTIMONIALS (mixed masonry) -->
 <section id="work" class="wrap">
   <div class="section-head reveal" style="margin-left:auto;margin-right:auto;text-align:center;">
     <span class="section-tag">// SELECTED WORK</span>
-    <h2>Edits sorted by category, not by mood board.</h2>
-    <p>A mix of AI-generated ad concepts, UGC-style talking heads, and product-led creative — pick a lane below.</p>
+    <h2>Edits, and the words from people who paid for them.</h2>
+    <p>A mix of AI-generated ad concepts, UGC-style talking heads, product-led creative, and real client notes — pick a lane below.</p>
   </div>
 
   <div class="tabs reveal" id="tabs"></div>
-  <div class="grid-portfolio" id="portfolioGrid"></div>
-  <p class="autoplay-note reveal">Tap any card to unmute.</p>
+  <div class="masonry-grid" id="portfolioGrid"></div>
+  <p class="autoplay-note reveal">Tap any card to play.</p>
 </section>
 
 <!-- PROCESS -->
@@ -648,21 +601,11 @@
     <div class="marquee-track">
       <span class="buzz-word">Hook</span><span class="buzz-word">Hold</span><span class="buzz-word">CTR</span><span class="buzz-word">CPA</span><span class="buzz-word">ROAS</span>
       <span class="buzz-word">Hook</span><span class="buzz-word">Hold</span><span class="buzz-word">CTR</span><span class="buzz-word">CPA</span><span class="buzz-word">ROAS</span>
+      <span class="buzz-word">Hook</span><span class="buzz-word">Hold</span><span class="buzz-word">CTR</span><span class="buzz-word">CPA</span><span class="buzz-word">ROAS</span>
+      <span class="buzz-word">Hook</span><span class="buzz-word">Hold</span><span class="buzz-word">CTR</span><span class="buzz-word">CPA</span><span class="buzz-word">ROAS</span>
+      <span class="buzz-word">Hook</span><span class="buzz-word">Hold</span><span class="buzz-word">CTR</span><span class="buzz-word">CPA</span><span class="buzz-word">ROAS</span>
+      <span class="buzz-word">Hook</span><span class="buzz-word">Hold</span><span class="buzz-word">CTR</span><span class="buzz-word">CPA</span><span class="buzz-word">ROAS</span>
     </div>
-  </div>
-</section>
-
-<!-- TESTIMONIALS -->
-<section id="testimonials" class="full-bleed">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="section-tag">// CLIENT NOTES</span>
-      <h2>What brands say after the first batch.</h2>
-    </div>
-  </div>
-
-  <div class="test-marquee-band">
-    <div class="test-marquee-track" id="testGrid"></div>
   </div>
 </section>
 
@@ -709,6 +652,8 @@
 <footer>
   <div class="footer-marquee">
     <div class="marquee-track">
+      <span>Shahzaib Nawaz —&nbsp;</span><span>Shahzaib Nawaz —&nbsp;</span><span>Shahzaib Nawaz —&nbsp;</span><span>Shahzaib Nawaz —&nbsp;</span>
+      <span>Shahzaib Nawaz —&nbsp;</span><span>Shahzaib Nawaz —&nbsp;</span><span>Shahzaib Nawaz —&nbsp;</span><span>Shahzaib Nawaz —&nbsp;</span>
       <span>Shahzaib Nawaz —&nbsp;</span><span>Shahzaib Nawaz —&nbsp;</span><span>Shahzaib Nawaz —&nbsp;</span><span>Shahzaib Nawaz —&nbsp;</span>
       <span>Shahzaib Nawaz —&nbsp;</span><span>Shahzaib Nawaz —&nbsp;</span><span>Shahzaib Nawaz —&nbsp;</span><span>Shahzaib Nawaz —&nbsp;</span>
     </div>
@@ -787,6 +732,44 @@ const categories = [
 const tabsEl = document.getElementById('tabs');
 const gridEl = document.getElementById('portfolioGrid');
 
+const testimonials = [
+  { quote:"Turnaround was fast and the hooks actually held attention past 3 seconds — our CTR moved in the right direction almost immediately.", name:"Amelia Ross", role:"Founder, lemonjelly", date:"Jan 2026" },
+  { quote:"Handed over raw UGC footage and got back something that felt native to the platform, not like an ad. Easy to work with.", name:"Daniel Osei", role:"Marketing Lead, cozee", date:"Feb 2026" },
+  { quote:"Understood our brand voice from the first brief. Barely needed revisions to get the pacing right.", name:"Priya Nair", role:"Co-Founder, YUVY", date:"Mar 2026" },
+  { quote:"We handed over messy product footage and got scroll-stopping ads back within days. Great communication throughout.", name:"Chris Bennett", role:"Growth Manager, Forseazons", date:"Apr 2026" },
+  { quote:"Reliable, fast, and genuinely good at hooks. Our baby product ads finally feel premium.", name:"Maria Lopez", role:"Founder, Babybond", date:"May 2026" },
+  { quote:"Consistent output every week on retainer — exactly what a growing DTC brand needs from an editor.", name:"Jake Turner", role:"Marketing Director, FidoFaves", date:"Jun 2026" }
+];
+
+function makeVideoCard(id, catLabel, idx){
+  const card = document.createElement('div');
+  card.className = 'video-card glass';
+  card.innerHTML = `
+    <div class="frame">
+      <iframe src="https://drive.google.com/file/d/${id}/preview" loading="lazy" allowfullscreen></iframe>
+    </div>
+    <div class="meta">
+      <span class="cat">${catLabel}</span>
+      <span class="idx">${String(idx+1).padStart(2,'0')}</span>
+    </div>`;
+  return card;
+}
+
+function makeTestCard(t){
+  const el = document.createElement('div');
+  el.className = 'test-card glass';
+  el.innerHTML = `
+    <p class="quote">${t.quote}</p>
+    <div class="test-who">
+      <div>
+        <div class="name">${t.name}</div>
+        <div class="role">${t.role}</div>
+      </div>
+      <div class="date">${t.date}</div>
+    </div>`;
+  return el;
+}
+
 function renderTabs(){
   const allBtn = document.createElement('button');
   allBtn.className = 'tab-btn active';
@@ -811,52 +794,27 @@ function renderTabs(){
 
 function renderGrid(filterKey){
   gridEl.innerHTML = '';
+  let testIdx = 0;
+  let videoCount = 0;
   categories.forEach(cat => {
     if(filterKey !== 'all' && filterKey !== cat.key) return;
     cat.items.forEach((id, i) => {
-      const card = document.createElement('div');
-      card.className = 'video-card glass';
-      // Drive's embedded player will attempt autoplay muted where the browser allows it.
-      card.innerHTML = `
-        <div class="frame">
-          <iframe src="https://drive.google.com/file/d/${id}/preview?autoplay=1&mute=1" loading="lazy" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-        </div>
-        <div class="meta">
-          <span class="cat">${cat.label}</span>
-          <span class="idx">${String(i+1).padStart(2,'0')}</span>
-        </div>`;
-      gridEl.appendChild(card);
+      gridEl.appendChild(makeVideoCard(id, cat.label, i));
+      videoCount++;
+      // On the "All" view, weave a testimonial in every 3 videos for that magazine-style mixed feel
+      if(filterKey === 'all' && videoCount % 3 === 0){
+        gridEl.appendChild(makeTestCard(testimonials[testIdx % testimonials.length]));
+        testIdx++;
+      }
     });
   });
+  // Re-attach 3D tilt to the freshly rendered cards
+  gridEl.querySelectorAll('.video-card').forEach(el => attachTilt(el, 10));
+  gridEl.querySelectorAll('.test-card').forEach(el => attachTilt(el, 6));
 }
 
 renderTabs();
 renderGrid('all');
-
-// ---- Testimonials ----
-const testimonials = [
-  { quote:"Turnaround was fast and the hooks actually held attention past 3 seconds — our CTR moved in the right direction almost immediately.", name:"Amelia Ross", role:"Founder, lemonjelly", date:"Jan 2026" },
-  { quote:"Handed over raw UGC footage and got back something that felt native to the platform, not like an ad. Easy to work with.", name:"Daniel Osei", role:"Marketing Lead, cozee", date:"Feb 2026" },
-  { quote:"Understood our brand voice from the first brief. Barely needed revisions to get the pacing right.", name:"Priya Nair", role:"Co-Founder, YUVY", date:"Mar 2026" },
-  { quote:"We handed over messy product footage and got scroll-stopping ads back within days. Great communication throughout.", name:"Chris Bennett", role:"Growth Manager, Forseazons", date:"Apr 2026" },
-  { quote:"Reliable, fast, and genuinely good at hooks. Our baby product ads finally feel premium.", name:"Maria Lopez", role:"Founder, Babybond", date:"May 2026" },
-  { quote:"Consistent output every week on retainer — exactly what a growing DTC brand needs from an editor.", name:"Jake Turner", role:"Marketing Director, FidoFaves", date:"Jun 2026" }
-];
-const testGrid = document.getElementById('testGrid');
-[...testimonials, ...testimonials].forEach(t => {
-  const el = document.createElement('div');
-  el.className = 'test-card glass';
-  el.innerHTML = `
-    <p class="quote">${t.quote}</p>
-    <div class="test-who">
-      <div>
-        <div class="name">${t.name}</div>
-        <div class="role">${t.role}</div>
-      </div>
-      <div class="date">${t.date}</div>
-    </div>`;
-  testGrid.appendChild(el);
-});
 
 // ---- Journey tabs ----
 const journeyTabs = document.querySelectorAll('.journey-tab');
@@ -966,23 +924,6 @@ formToggle.addEventListener('click', () => {
   formToggle.textContent = isOpen ? 'Hide the form ↑' : 'Or fill out the project inquiry form ↓';
 });
 
-// ---- 3D tilt: hero phone ----
-const phoneTilt = document.getElementById('phoneTilt');
-const heroStage = document.querySelector('.hero-stage');
-if(phoneTilt && heroStage){
-  heroStage.addEventListener('mousemove', (e) => {
-    const rect = heroStage.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width - 0.5;
-    const py = (e.clientY - rect.top) / rect.height - 0.5;
-    const rotY = px * 26 - 14; // base -14deg plus mouse influence
-    const rotX = -py * 20 + 6;
-    phoneTilt.style.transform = `rotateY(${rotY}deg) rotateX(${rotX}deg)`;
-  });
-  heroStage.addEventListener('mouseleave', () => {
-    phoneTilt.style.transform = 'rotateY(-14deg) rotateX(6deg)';
-  });
-}
-
 // ---- 3D tilt: video + testimonial cards ----
 function attachTilt(el, maxTilt){
   el.style.transformStyle = 'preserve-3d';
@@ -996,8 +937,6 @@ function attachTilt(el, maxTilt){
     el.style.transform = '';
   });
 }
-document.querySelectorAll('.video-card').forEach(el => attachTilt(el, 10));
-document.querySelectorAll('.test-card').forEach(el => attachTilt(el, 6));
 
 // ---- Nav scroll state ----
 const nav = document.getElementById('nav');
